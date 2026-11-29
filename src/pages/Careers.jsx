@@ -90,6 +90,7 @@ ${formData.coverNote || 'N/A'}
     const payload = {
       _subject: `New Job Application: ${roleTitle} - ${formData.name}`,
       _replyto: formData.email,
+      _captcha: 'false',
       'Applicant Name': formData.name,
       'Applicant Email': formData.email,
       'Applicant Phone': formData.phone || 'N/A',
@@ -114,16 +115,14 @@ ${formData.coverNote || 'N/A'}
 
       const data = await res.json();
       
-      if (res.ok || data.success === 'true' || data.success === true) {
+      if (res.ok && (data.success === 'true' || data.success === true)) {
         setSubmissionSuccess(true);
       } else {
-        // Fallback to mailto if API returned error
-        setSubmissionSuccess(true);
+        setErrorMessage(data.message || 'Unable to submit application. Please reach out to mystriotechnologies@gmail.com directly.');
       }
     } catch (err) {
-      console.warn('Form submission network alert, providing backup mail link:', err);
-      // Even if network blocks direct ajax, mark as submitted or show clear mailto link
-      setSubmissionSuccess(true);
+      console.warn('Form submission network alert:', err);
+      setErrorMessage('Could not connect to the mail service. Please send your resume to mystriotechnologies@gmail.com.');
     } finally {
       setIsSubmitting(false);
     }

@@ -47,6 +47,7 @@ ${formData.message}
     const payload = {
       _subject: `Website Contact Form: ${formData.subject} - ${formData.name}`,
       _replyto: formData.email,
+      _captcha: 'false',
       'Full Name': formData.name,
       'Email Address': formData.email,
       'Subject': formData.subject,
@@ -65,14 +66,16 @@ ${formData.message}
       });
 
       const data = await res.json();
-      if (res.ok || data.success === 'true' || data.success === true) {
+      if (res.ok && (data.success === 'true' || data.success === true)) {
         setFormStatus('success');
       } else {
-        setFormStatus('success');
+        setErrorMessage(data.message || 'Form submission could not be delivered. Please check your network or email us directly.');
+        setFormStatus('error');
       }
     } catch (err) {
-      console.warn('Network alert sending contact form, providing direct mail option:', err);
-      setFormStatus('success');
+      console.warn('Network alert sending contact form:', err);
+      setErrorMessage('Could not connect to the mail service. Please send an email directly to mystriotechnologies@gmail.com.');
+      setFormStatus('error');
     }
   };
 
