@@ -457,6 +457,9 @@ export const Navbar = () => {
           <div style={{ fontWeight: 700, color: '#ffffff', marginBottom: '4px' }}>
             MYSTRIO Technologies
           </div>
+          <div style={{ marginBottom: '6px' }}>
+            Trivandrum, Keralam · Chennai, Tamil Nadu · Nagercoil, Tamil Nadu
+          </div>
           <div>
             Email:{' '}
             <a

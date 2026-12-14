@@ -15,10 +15,20 @@ export const Footer = () => {
               <MapPin size={32} strokeWidth={1.5} className="icon" />
               <div>
                 <h4>address infos</h4>
-                <p>
-                  MYSTRIO Technologies HQ, Innovation Hub, India — Engineering Digital Products
-                  Worldwide.
-                </p>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '13.5px', color: 'var(--uon-muted)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
+                    <MapPin size={14} style={{ color: 'var(--uon-coral)', flexShrink: 0 }} />
+                    <span>Trivandrum, Keralam</span>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
+                    <MapPin size={14} style={{ color: 'var(--uon-coral)', flexShrink: 0 }} />
+                    <span>Chennai, Tamil Nadu</span>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
+                    <MapPin size={14} style={{ color: 'var(--uon-coral)', flexShrink: 0 }} />
+                    <span>Nagercoil, Tamil Nadu</span>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -118,11 +128,36 @@ export const Footer = () => {
                 style={{
                   fontSize: '13px',
                   color: 'rgba(255,255,255,0.68)',
-                  marginBottom: '20px',
+                  marginBottom: '14px',
                 }}
               >
                 Direct inquiries, partnerships &amp; product previews.
               </p>
+
+              <div
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '7px',
+                  fontSize: '13px',
+                  lineHeight: '20px',
+                  color: 'rgba(255,255,255,0.82)',
+                  marginBottom: '20px',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <MapPin size={14} style={{ flexShrink: 0, color: 'var(--uon-coral)' }} />
+                  <span>Trivandrum, Keralam</span>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <MapPin size={14} style={{ flexShrink: 0, color: 'var(--uon-coral)' }} />
+                  <span>Chennai, Tamil Nadu</span>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <MapPin size={14} style={{ flexShrink: 0, color: 'var(--uon-coral)' }} />
+                  <span>Nagercoil, Tamil Nadu</span>
+                </div>
+              </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
                 <a

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { SEOHead } from '../components/SEOHead';
 import { PageHeader } from '../components/PageHeader';
 import { Code, Brain, Layout, TrendingUp, Send, CheckCircle2, AlertCircle, Loader2, Mail, ExternalLink, X, Sparkles } from 'lucide-react';
+import { submitMystrioForm, buildWhatsAppLink } from '../utils/submitForm';
 
 export const Careers = () => {
   const [selectedRole, setSelectedRole] = useState(null);
@@ -80,43 +81,27 @@ ${formData.coverNote || 'N/A'}
 
     const roleTitle = selectedRole ? selectedRole.title : 'General Application';
 
-    const payload = {
-      _subject: `New Job Application: ${roleTitle} - ${formData.name}`,
-      _replyto: formData.email,
-      _captcha: 'false',
-      'Applicant Name': formData.name,
-      'Applicant Email': formData.email,
-      'Applicant Phone': formData.phone || 'N/A',
-      'Position Applied': roleTitle,
-      'Experience Level': formData.experience,
-      'Portfolio / LinkedIn / GitHub': formData.portfolio,
-      'Resume / CV Link': formData.resumeLink || 'N/A',
-      'Cover Note': formData.coverNote || 'N/A',
-      '_template': 'table'
-    };
+    const result = await submitMystrioForm({
+      subject: `New Job Application: ${roleTitle} - ${formData.name}`,
+      replyTo: formData.email,
+      fields: {
+        'Applicant Name': formData.name,
+        'Applicant Email': formData.email,
+        'Applicant Phone': formData.phone || 'N/A',
+        'Position Applied': roleTitle,
+        'Experience Level': formData.experience,
+        'Portfolio / LinkedIn / GitHub': formData.portfolio,
+        'Resume / CV Link': formData.resumeLink || 'N/A',
+        'Cover Note': formData.coverNote || 'N/A',
+      },
+    });
 
-    try {
-      const res = await fetch('https://formsubmit.co/ajax/mystriotechnologies@gmail.com', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify(payload)
-      });
-
-      const data = await res.json();
-      if (res.ok && (data.success === 'true' || data.success === true)) {
-        setSubmissionSuccess(true);
-      } else {
-        setErrorMessage(data.message || 'Unable to submit application. Please reach out to mystriotechnologies@gmail.com directly.');
-      }
-    } catch (err) {
-      console.warn('Form submission network alert:', err);
-      setErrorMessage('Could not connect to the mail service. Please send your resume to mystriotechnologies@gmail.com.');
-    } finally {
-      setIsSubmitting(false);
+    if (result.ok) {
+      setSubmissionSuccess(true);
+    } else {
+      setErrorMessage(result.message);
     }
+    setIsSubmitting(false);
   };
 
   return (
@@ -296,19 +281,39 @@ ${formData.coverNote || 'N/A'}
                 {errorMessage && (
                   <div
                     style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '10px',
-                      padding: '12px 16px',
+                      padding: '14px 16px',
                       backgroundColor: 'rgba(241, 41, 60, 0.08)',
                       border: '1px solid #f1293c',
-                      color: '#f1293c',
+                      color: '#b91c1c',
                       fontSize: '13.5px',
                       marginBottom: '18px',
                     }}
                   >
-                    <AlertCircle size={18} />
-                    <span>{errorMessage}</span>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
+                      <AlertCircle size={18} style={{ flexShrink: 0 }} />
+                      <span>{errorMessage}</span>
+                    </div>
+                    <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                      <a
+                        href={generateMailtoUri()}
+                        className="uon-outline-btn"
+                        style={{ height: '38px', padding: '0 14px', fontSize: '12px' }}
+                      >
+                        <Mail size={14} />
+                        <span>Send via Email App</span>
+                      </a>
+                      <a
+                        href={buildWhatsAppLink(
+                          `Hi MYSTRIO, I'm applying for ${selectedRole.title}.\nName: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone || 'N/A'}\nPortfolio: ${formData.portfolio}\nResume: ${formData.resumeLink || 'N/A'}`
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="uon-coral-btn"
+                        style={{ height: '38px', padding: '0 14px', fontSize: '12px', backgroundColor: '#25d366', borderColor: '#25d366' }}
+                      >
+                        <span>Send via WhatsApp</span>
+                      </a>
+                    </div>
                   </div>
                 )}
 

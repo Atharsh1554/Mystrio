@@ -4,6 +4,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { ScrollToTopButton } from './components/ScrollToTopButton';
 import { WhatsAppButton } from './components/WhatsAppButton';
+import { CookieConsent } from './components/CookieConsent';
 import { Home } from './pages/Home';
 import { About } from './pages/About';
 import { Products } from './pages/Products';
@@ -52,6 +53,7 @@ export function App() {
       <Footer />
       <ScrollToTopButton />
       <WhatsAppButton />
+      <CookieConsent />
     </BrowserRouter>
   );
 }

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import {
   ArrowRight,
   ChevronLeft,
@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
 import { ProductModal } from '../components/ProductModal';
+import { submitMystrioForm, buildWhatsAppLink } from '../utils/submitForm';
 import { TEAM_MEMBERS } from '../data/teamData';
 import { BLOG_POSTS } from '../data/blogData';
 
@@ -27,7 +28,8 @@ import heroBrokerhubImg from '../assets/hero_brokerhub.jpg';
 import partnerGroomerLogo from '../assets/partner_groomer.png';
 import partnerBrokerhubLogo from '../assets/partner_brokerhub.png';
 import partnerFoodshareLogo from '../assets/partner_foodshare.png';
-import logoLight from '../assets/logo_light.png';
+import partnerXtharuLogo from '../assets/partner_xtharu.png';
+import partnerMishranLogo from '../assets/partner_mishran.png';
 import groomerImg from '../assets/groomer_preview.jpg';
 import brokerhubImg from '../assets/brokerhub_preview.jpg';
 import foodshareImg from '../assets/foodshare_preview.jpg';
@@ -109,6 +111,8 @@ const OdometerNumber = ({ target, suffix = '' }) => {
 };
 
 export const Home = () => {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 24, restDelta: 0.001 });
   const [activeSlide, setActiveSlide] = useState(0);
   const [slideDir, setSlideDir] = useState(1);
   const [heroPaused, setHeroPaused] = useState(false);
@@ -376,48 +380,40 @@ export const Home = () => {
       .map(([k]) => k)
       .join(', ');
 
-    try {
-      const res = await fetch('https://formsubmit.co/ajax/mystriotechnologies@gmail.com', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          _subject: `MYSTRIO Request Form: ${reqForm.purpose} - ${reqForm.firstName} ${reqForm.lastName}`,
-          _replyto: reqForm.email,
-          _captcha: 'false',
-          Name: `${reqForm.firstName} ${reqForm.lastName}`.trim(),
-          Email: reqForm.email,
-          Country: reqForm.country,
-          City: reqForm.city || 'N/A',
-          Purpose: reqForm.purpose,
-          Interests: selectedInterests || 'General',
-          _template: 'table',
-        }),
+    const result = await submitMystrioForm({
+      subject: `MYSTRIO Request Form: ${reqForm.purpose} - ${reqForm.firstName} ${reqForm.lastName}`,
+      replyTo: reqForm.email,
+      fields: {
+        Name: `${reqForm.firstName} ${reqForm.lastName}`.trim(),
+        Email: reqForm.email,
+        Country: reqForm.country,
+        City: reqForm.city || 'N/A',
+        Purpose: reqForm.purpose,
+        Interests: selectedInterests || 'General',
+      },
+    });
+
+    if (result.ok) {
+      setReqStatus('success');
+      setReqMessage('Thank you! Your request has been sent to mystriotechnologies@gmail.com.');
+      setReqForm({
+        firstName: '',
+        lastName: '',
+        country: 'India',
+        city: '',
+        email: '',
+        purpose: 'Product Partnership',
+        interests: { demo: true, partnership: false, custom: false },
       });
-      const data = await res.json();
-      if (res.ok && (data.success === 'true' || data.success === true)) {
-        setReqStatus('success');
-        setReqMessage('Thank you! Your request has been sent to mystriotechnologies@gmail.com.');
-        setReqForm({
-          firstName: '',
-          lastName: '',
-          country: 'India',
-          city: '',
-          email: '',
-          purpose: 'Product Partnership',
-          interests: { demo: true, partnership: false, custom: false },
-        });
-      } else {
-        setReqStatus('error');
-        setReqMessage(data.message || 'Unable to submit right now. Please email mystriotechnologies@gmail.com.');
-      }
-    } catch {
+    } else {
       setReqStatus('error');
-      setReqMessage('Network error. Please email mystriotechnologies@gmail.com directly.');
+      setReqMessage(result.message);
     }
   };
 
   return (
     <>
+      <motion.div className="uon-scroll-progress" style={{ scaleX }} aria-hidden="true" />
       <SEOHead
         title="MYSTRIO | Technology & Innovation"
         description="MYSTRIO is an emerging technology brand building innovative digital solutions using AI, software and modern technology."
@@ -522,41 +518,47 @@ export const Home = () => {
       <section className="uon-featured-services">
         <div className="uon-container">
           <div className="uon-featured-grid">
-            <Link to="/products/groomer" className="uon-featured-card">
-              <h3>ai &amp; grooming</h3>
-              <p>
-                Personalized hairstyle exploration and real-time salon booking powered by computer
-                vision and smart scheduling.
-              </p>
-              <span className="arrow-link">
-                <span>Explore Groomer</span>
-                <ArrowRight size={16} />
-              </span>
-            </Link>
+            <Reveal delay={0.04} y={20}>
+              <Link to="/products/groomer" className="uon-featured-card">
+                <h3>ai &amp; grooming</h3>
+                <p>
+                  Personalized hairstyle exploration and real-time salon booking powered by computer
+                  vision and smart scheduling.
+                </p>
+                <span className="arrow-link">
+                  <span>Explore Groomer</span>
+                  <ArrowRight size={16} />
+                </span>
+              </Link>
+            </Reveal>
 
-            <Link to="/products/broker-hub" className="uon-featured-card">
-              <h3>multi-seller commerce</h3>
-              <p>
-                Broker Hub — our partnership e-commerce platform connecting multiple sellers to
-                multiple customers seamlessly.
-              </p>
-              <span className="arrow-link">
-                <span>Explore Broker Hub</span>
-                <ArrowRight size={16} />
-              </span>
-            </Link>
+            <Reveal delay={0.12} y={20}>
+              <Link to="/products/broker-hub" className="uon-featured-card">
+                <h3>multi-seller commerce</h3>
+                <p>
+                  Broker Hub — our partnership e-commerce platform connecting multiple sellers to
+                  multiple customers seamlessly.
+                </p>
+                <span className="arrow-link">
+                  <span>Explore Broker Hub</span>
+                  <ArrowRight size={16} />
+                </span>
+              </Link>
+            </Reveal>
 
-            <Link to="/products/foodshare" className="uon-featured-card">
-              <h3>tech for impact</h3>
-              <p>
-                Hyper-local food redistribution networks and next-gen streaming experiences built
-                for scalable community value.
-              </p>
-              <span className="arrow-link">
-                <span>Explore FoodShare</span>
-                <ArrowRight size={16} />
-              </span>
-            </Link>
+            <Reveal delay={0.2} y={20}>
+              <Link to="/products/foodshare" className="uon-featured-card">
+                <h3>tech for impact</h3>
+                <p>
+                  Hyper-local food redistribution networks and next-gen streaming experiences built
+                  for scalable community value.
+                </p>
+                <span className="arrow-link">
+                  <span>Explore FoodShare</span>
+                  <ArrowRight size={16} />
+                </span>
+              </Link>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -570,11 +572,13 @@ export const Home = () => {
                 { name: 'Groomer', src: partnerGroomerLogo, path: '/products/groomer', size: 'tall' },
                 { name: 'Broker Hub', src: partnerBrokerhubLogo, path: '/products/broker-hub', size: '' },
                 { name: 'FoodShare', src: partnerFoodshareLogo, path: '/products/foodshare', size: 'compact' },
-                { name: 'Mystrio', src: logoLight, path: '/about', size: 'compact' },
+                { name: 'Xtharu Tiny Treasures', src: partnerXtharuLogo, path: '/products', size: 'tall' },
+                { name: 'Mishran', src: partnerMishranLogo, path: '/products', size: 'tall' },
                 { name: 'Groomer', src: partnerGroomerLogo, path: '/products/groomer', size: 'tall' },
                 { name: 'Broker Hub', src: partnerBrokerhubLogo, path: '/products/broker-hub', size: '' },
                 { name: 'FoodShare', src: partnerFoodshareLogo, path: '/products/foodshare', size: 'compact' },
-                { name: 'Mystrio', src: logoLight, path: '/about', size: 'compact' },
+                { name: 'Xtharu Tiny Treasures', src: partnerXtharuLogo, path: '/products', size: 'tall' },
+                { name: 'Mishran', src: partnerMishranLogo, path: '/products', size: 'tall' },
               ].map((item, idx) => (
                 <Link
                   key={`${dup}-${idx}`}
@@ -812,6 +816,18 @@ export const Home = () => {
               >
                 <ChevronRight size={20} />
               </button>
+
+              <div className="uon-carousel-dots" aria-label="Project slides pagination">
+                {Array.from({ length: maxCarouselIndex + 1 }).map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    className={`uon-carousel-dot ${carouselIdx === idx ? 'active' : ''}`}
+                    onClick={() => setCarouselIdx(idx)}
+                    aria-label={`Go to project slide ${idx + 1}`}
+                  />
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -834,8 +850,12 @@ export const Home = () => {
           <div className="uon-bento-grid">
             {/* Left Half: 2 squares top + 1 wide bottom */}
             <div className="uon-bento-left">
-              <div
+              <motion.div
                 className="uon-showcase-card"
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5, delay: 0.05 }}
                 onClick={() => setSelectedProduct(productsData[0])}
               >
                 <img src={productsData[0].image} alt={productsData[0].title} />
@@ -843,10 +863,14 @@ export const Home = () => {
                   <h4>{productsData[0].title}</h4>
                   <span>{productsData[0].category}</span>
                 </div>
-              </div>
+              </motion.div>
 
-              <div
+              <motion.div
                 className="uon-showcase-card"
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5, delay: 0.14 }}
                 onClick={() => setSelectedProduct(productsData[1])}
               >
                 <img src={productsData[1].image} alt={productsData[1].title} />
@@ -854,10 +878,14 @@ export const Home = () => {
                   <h4>{productsData[1].title}</h4>
                   <span>{productsData[1].category}</span>
                 </div>
-              </div>
+              </motion.div>
 
-              <div
+              <motion.div
                 className="uon-showcase-card uon-bento-wide"
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5, delay: 0.22 }}
                 onClick={() => setSelectedProduct(productsData[2])}
               >
                 <img src={productsData[2].image} alt={productsData[2].title} />
@@ -865,13 +893,17 @@ export const Home = () => {
                   <h4>{productsData[2].title}</h4>
                   <span>{productsData[2].category}</span>
                 </div>
-              </div>
+              </motion.div>
             </div>
 
             {/* Right Half: 1 large tall showcase */}
             <div className="uon-bento-right">
-              <div
+              <motion.div
                 className="uon-showcase-card"
+                initial={{ opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.55, delay: 0.18 }}
                 onClick={() => setSelectedProduct(productsData[3])}
               >
                 <img src={productsData[3].image} alt={productsData[3].title} />
@@ -879,7 +911,7 @@ export const Home = () => {
                   <h4>{productsData[3].title}</h4>
                   <span>{productsData[3].category}</span>
                 </div>
-              </div>
+              </motion.div>
             </div>
           </div>
 
@@ -1002,8 +1034,15 @@ export const Home = () => {
           </Reveal>
 
           <div className="uon-news-grid">
-            {BLOG_POSTS.slice(0, 4).map((post) => (
-              <article key={post.id} className="uon-news-card">
+            {BLOG_POSTS.slice(0, 4).map((post, idx) => (
+              <motion.article
+                key={post.id}
+                className="uon-news-card"
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
+              >
                 <div>
                   <span className="uon-news-cat">{post.category}</span>
                   <h4>{post.title}</h4>
@@ -1019,7 +1058,7 @@ export const Home = () => {
                     <ArrowRight size={16} />
                   </Link>
                 </div>
-              </article>
+              </motion.article>
             ))}
           </div>
         </div>
@@ -1177,7 +1216,7 @@ export const Home = () => {
                 <div
                   style={{
                     marginTop: '16px',
-                    padding: '12px 16px',
+                    padding: '14px 16px',
                     backgroundColor:
                       reqStatus === 'success'
                         ? 'rgba(44, 165, 73, 0.22)'
@@ -1185,19 +1224,40 @@ export const Home = () => {
                     border: `1px solid ${
                       reqStatus === 'success' ? '#2ca549' : '#f1293c'
                     }`,
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '10px',
                     fontSize: '13.5px',
                     color: '#ffffff',
                   }}
                 >
-                  {reqStatus === 'success' ? (
-                    <CheckCircle2 size={17} />
-                  ) : (
-                    <AlertCircle size={17} />
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                    {reqStatus === 'success' ? (
+                      <CheckCircle2 size={17} style={{ flexShrink: 0 }} />
+                    ) : (
+                      <AlertCircle size={17} style={{ flexShrink: 0 }} />
+                    )}
+                    <span>{reqMessage}</span>
+                  </div>
+                  {reqStatus === 'error' && (
+                    <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '12px' }}>
+                      <a
+                        href={`mailto:mystriotechnologies@gmail.com?subject=${encodeURIComponent(`MYSTRIO Request: ${reqForm.purpose}`)}&body=${encodeURIComponent(`Name: ${reqForm.firstName} ${reqForm.lastName}\nEmail: ${reqForm.email}\nCity: ${reqForm.city}, ${reqForm.country}\nPurpose: ${reqForm.purpose}`)}`}
+                        className="uon-submit-white"
+                        style={{ height: '38px', padding: '0 16px', fontSize: '12px', display: 'inline-flex', alignItems: 'center' }}
+                      >
+                        Send via Email App
+                      </a>
+                      <a
+                        href={buildWhatsAppLink(
+                          `Hi MYSTRIO! Request for ${reqForm.purpose}\nName: ${reqForm.firstName} ${reqForm.lastName}\nEmail: ${reqForm.email}\nLocation: ${reqForm.city}, ${reqForm.country}`
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="uon-coral-btn"
+                        style={{ height: '38px', padding: '0 16px', fontSize: '12px', backgroundColor: '#25d366', borderColor: '#25d366' }}
+                      >
+                        Send via WhatsApp
+                      </a>
+                    </div>
                   )}
-                  <span>{reqMessage}</span>
                 </div>
               )}
             </form>

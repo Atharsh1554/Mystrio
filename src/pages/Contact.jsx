@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { SEOHead } from '../components/SEOHead';
 import { PageHeader } from '../components/PageHeader';
 import { Send, CheckCircle2, AlertCircle, Mail, Loader2, ExternalLink, MapPin, Clock } from 'lucide-react';
+import { submitMystrioForm, buildWhatsAppLink } from '../utils/submitForm';
 
 export const Contact = () => {
   const [formData, setFormData] = useState({
@@ -43,37 +44,21 @@ ${formData.message}
     setFormStatus('loading');
     setErrorMessage('');
 
-    const payload = {
-      _subject: `Website Contact Form: ${formData.subject} - ${formData.name}`,
-      _replyto: formData.email,
-      _captcha: 'false',
-      'Full Name': formData.name,
-      'Email Address': formData.email,
-      'Subject': formData.subject,
-      'Message': formData.message,
-      '_template': 'table'
-    };
+    const result = await submitMystrioForm({
+      subject: `Website Contact Form: ${formData.subject} - ${formData.name}`,
+      replyTo: formData.email,
+      fields: {
+        'Full Name': formData.name,
+        'Email Address': formData.email,
+        Subject: formData.subject,
+        Message: formData.message,
+      },
+    });
 
-    try {
-      const res = await fetch('https://formsubmit.co/ajax/mystriotechnologies@gmail.com', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify(payload)
-      });
-
-      const data = await res.json();
-      if (res.ok && (data.success === 'true' || data.success === true)) {
-        setFormStatus('success');
-      } else {
-        setErrorMessage(data.message || 'Form submission could not be delivered. Please check your network or email us directly.');
-        setFormStatus('error');
-      }
-    } catch (err) {
-      console.warn('Network alert sending contact form:', err);
-      setErrorMessage('Could not connect to the mail service. Please send an email directly to mystriotechnologies@gmail.com.');
+    if (result.ok) {
+      setFormStatus('success');
+    } else {
+      setErrorMessage(result.message);
       setFormStatus('error');
     }
   };
@@ -124,9 +109,15 @@ ${formData.message}
             <div className="uon-card">
               <MapPin size={26} color="#2563eb" style={{ marginBottom: '14px' }} />
               <h4 style={{ fontSize: '13px', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', color: '#0f172a', marginBottom: '8px' }}>
-                HEADQUARTERS
+                LOCATIONS
               </h4>
-              <p>MYSTRIO Technologies, Innovation Hub, India — Building digital platforms globally.</p>
+              <p>
+                Trivandrum, Keralam
+                <br />
+                Chennai, Tamil Nadu
+                <br />
+                Nagercoil, Tamil Nadu
+              </p>
             </div>
 
             <div className="uon-card">
@@ -177,19 +168,39 @@ ${formData.message}
                 {formStatus === 'error' && errorMessage && (
                   <div
                     style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '10px',
                       padding: '14px 18px',
                       backgroundColor: 'rgba(241, 41, 60, 0.08)',
                       border: '1px solid #f1293c',
-                      color: '#f1293c',
+                      color: '#b91c1c',
                       fontSize: '14px',
                       marginBottom: '20px',
                     }}
                   >
-                    <AlertCircle size={18} />
-                    <span>{errorMessage}</span>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
+                      <AlertCircle size={18} style={{ flexShrink: 0 }} />
+                      <span>{errorMessage}</span>
+                    </div>
+                    <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                      <a
+                        href={generateMailtoUri()}
+                        className="uon-outline-btn"
+                        style={{ height: '40px', padding: '0 16px', fontSize: '12px' }}
+                      >
+                        <Mail size={14} />
+                        <span>Send via Email App</span>
+                      </a>
+                      <a
+                        href={buildWhatsAppLink(
+                          `Hi MYSTRIO!\nName: ${formData.name}\nEmail: ${formData.email}\nSubject: ${formData.subject}\nMessage: ${formData.message}`
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="uon-coral-btn"
+                        style={{ height: '40px', padding: '0 16px', fontSize: '12px', backgroundColor: '#25d366', borderColor: '#25d366' }}
+                      >
+                        <span>Send via WhatsApp</span>
+                      </a>
+                    </div>
                   </div>
                 )}
 
