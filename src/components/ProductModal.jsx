@@ -1,136 +1,156 @@
 import React from 'react';
-import { X, ExternalLink, ShieldCheck, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { X, ExternalLink, ShieldCheck, CheckCircle2, ArrowRight } from 'lucide-react';
 
 export const ProductModal = ({ product, onClose }) => {
   if (!product) return null;
 
   return (
-    <div 
+    <div
       style={{
         position: 'fixed',
-        top: 0,
-        left: 0,
-        width: '100vw',
-        height: '100vh',
-        backgroundColor: 'rgba(5, 7, 12, 0.85)',
-        backdropFilter: 'blur(16px)',
-        zIndex: 2000,
+        inset: 0,
+        backgroundColor: 'rgba(38, 45, 87, 0.78)',
+        backdropFilter: 'blur(6px)',
+        zIndex: 2500,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '1.5rem'
+        padding: '24px',
       }}
       onClick={onClose}
     >
-      <div 
+      <div
         style={{
-          backgroundColor: '#101426',
-          border: '1px solid rgba(255, 87, 34, 0.3)',
-          borderRadius: '24px',
-          maxWidth: '650px',
+          backgroundColor: '#ffffff',
+          maxWidth: '680px',
           width: '100%',
           overflow: 'hidden',
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 30px rgba(255, 87, 34, 0.2)',
+          boxShadow: '0 28px 64px rgba(38, 45, 87, 0.35)',
           position: 'relative',
-          animation: 'fadeInUp 0.3s ease-out'
+          borderTop: '4px solid #2563eb',
         }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Image */}
-        <div style={{ position: 'relative', height: '220px', overflow: 'hidden' }}>
-          <img 
-            src={product.image} 
-            alt={product.title} 
+        <div style={{ position: 'relative', height: '240px', overflow: 'hidden', backgroundColor: '#0f172a' }}>
+          <img
+            src={product.image}
+            alt={product.title}
             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
           />
-          <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', background: 'linear-gradient(to bottom, rgba(16, 20, 38, 0.2), #101426)' }} />
-          
-          {/* Close button */}
-          <button 
-            onClick={onClose}
+          <div
             style={{
               position: 'absolute',
-              top: '1rem',
-              right: '1rem',
-              background: 'rgba(11, 14, 23, 0.75)',
-              border: '1px solid rgba(255, 255, 255, 0.2)',
-              borderRadius: '50%',
-              width: '36px',
-              height: '36px',
-              color: '#FFFFFF',
+              inset: 0,
+              background: 'linear-gradient(to top, rgba(38, 45, 87, 0.85), transparent 60%)',
+            }}
+          />
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close modal"
+            style={{
+              position: 'absolute',
+              top: '16px',
+              right: '16px',
+              width: '38px',
+              height: '38px',
+              backgroundColor: '#ffffff',
+              color: '#0f172a',
+              border: 'none',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               cursor: 'pointer',
-              transition: 'background 0.2s'
             }}
           >
             <X size={18} />
           </button>
 
-          {/* Status Badge */}
-          <div style={{ position: 'absolute', bottom: '1rem', left: '1.5rem' }}>
-            <span className={`badge-status ${product.status === 'LIVE' ? 'live' : 'dev'}`}>
+          <div style={{ position: 'absolute', bottom: '18px', left: '28px' }}>
+            <span
+              className={`uon-badge ${product.status === 'LIVE' ? 'uon-badge-live' : 'uon-badge-dev'}`}
+              style={{ backgroundColor: '#ffffff' }}
+            >
               {product.status}
             </span>
           </div>
         </div>
 
-        {/* Content */}
-        <div style={{ padding: '1.75rem 2rem 2.25rem 2.25rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.5rem' }}>
-            <h3 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#FFFFFF' }}>{product.title}</h3>
-            <span style={{ fontSize: '0.85rem', color: '#00D8FF', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-              {product.category}
-            </span>
+        {/* Body */}
+        <div style={{ padding: '32px' }}>
+          <div style={{ fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', color: '#1e3a8a', marginBottom: '6px' }}>
+            {product.category}
           </div>
+          <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '30px', fontWeight: 700, color: '#2563eb', marginBottom: '12px' }}>
+            {product.title}
+          </h3>
 
-          <p style={{ color: '#94A3B8', fontSize: '0.975rem', lineHeight: 1.6, marginBottom: '1.5rem' }}>
+          <p style={{ fontSize: '14.5px', lineHeight: '25px', color: '#64748b', marginBottom: '24px' }}>
             {product.fullDescription || product.description}
           </p>
 
-          {/* Features check list */}
-          <div style={{ marginBottom: '2rem' }}>
-            <h4 style={{ color: '#FFFFFF', fontSize: '0.9rem', fontWeight: 700, marginBottom: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+          <div style={{ marginBottom: '28px' }}>
+            <h4 style={{ fontSize: '12px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '1px', color: '#0f172a', marginBottom: '14px' }}>
               Key Platform Highlights
             </h4>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '0.75rem' }}>
-              {(product.features || ['Real-time Synchronization', 'User-first UI/UX', 'Cloud Native Architecture', 'End-to-End Encryption']).map((feat, idx) => (
-                <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#E2E8F0', fontSize: '0.875rem' }}>
-                  <CheckCircle2 size={16} color="#00D8FF" />
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
+              {(product.features || []).map((feat, idx) => (
+                <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13.5px', color: '#0f172a' }}>
+                  <CheckCircle2 size={15} color="#2563eb" />
                   <span>{feat}</span>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Footer CTAs */}
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '1.25rem', borderTop: '1px solid rgba(255,255,255,0.08)', flexWrap: 'wrap', gap: '1rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#64748B', fontSize: '0.85rem' }}>
-              <ShieldCheck size={16} />
-              <span>Verified Mystrio Ecosystem</span>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              paddingTop: '20px',
+              borderTop: '1px solid #e2e8f0',
+              flexWrap: 'wrap',
+              gap: '12px',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: '#64748b' }}>
+              <ShieldCheck size={16} color="#1e3a8a" />
+              <span>MYSTRIO Ecosystem</span>
             </div>
-            
-            {product.liveUrl ? (
-              <a 
-                href={product.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-orange"
-                style={{ padding: '0.75rem 1.5rem', fontSize: '0.9rem', display: 'inline-flex', alignItems: 'center', gap: '0.5rem', textDecoration: 'none' }}
-              >
-                <span>Launch Live App</span>
-                <ExternalLink size={16} />
-              </a>
-            ) : (
-              <button 
-                disabled
-                className="btn"
-                style={{ padding: '0.75rem 1.5rem', fontSize: '0.9rem', background: 'rgba(255,255,255,0.08)', color: '#94A3B8', cursor: 'not-allowed' }}
-              >
-                <span>In Development</span>
-              </button>
-            )}
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+              {product.path && (
+                <Link
+                  to={product.path}
+                  onClick={onClose}
+                  className="uon-outline-btn"
+                  style={{ height: '44px', padding: '0 22px' }}
+                >
+                  <span>Details</span>
+                  <ArrowRight size={14} />
+                </Link>
+              )}
+              {product.liveUrl ? (
+                <a
+                  href={product.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="uon-coral-btn"
+                  style={{ height: '44px', padding: '0 22px' }}
+                >
+                  <span>Launch Live App</span>
+                  <ExternalLink size={14} />
+                </a>
+              ) : (
+                <span className="uon-badge uon-badge-dev" style={{ padding: '10px 18px' }}>
+                  In Development
+                </span>
+              )}
+            </div>
           </div>
         </div>
       </div>

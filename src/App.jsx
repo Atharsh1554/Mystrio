@@ -2,6 +2,8 @@ import React, { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
+import { ScrollToTopButton } from './components/ScrollToTopButton';
+import { WhatsAppButton } from './components/WhatsAppButton';
 import { Home } from './pages/Home';
 import { About } from './pages/About';
 import { Products } from './pages/Products';
@@ -16,7 +18,6 @@ import { Team } from './pages/Team';
 import { TeamMemberDetail } from './pages/TeamMemberDetail';
 import { IntroSplash } from './components/IntroSplash';
 
-// Scroll to top helper on route navigation
 const ScrollToTop = () => {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -30,14 +31,8 @@ export function App() {
     <BrowserRouter>
       <ScrollToTop />
       <IntroSplash />
-
-      {/* Subtle background gradient orbs */}
-      <div className="bg-orb bg-orb-1" />
-      <div className="bg-orb bg-orb-2" />
-      <div className="bg-orb bg-orb-3" />
-
       <Navbar />
-      <main style={{ flexGrow: 1, position: 'relative', zIndex: 1 }}>
+      <main style={{ flexGrow: 1 }}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
@@ -51,11 +46,12 @@ export function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/team" element={<Team />} />
           <Route path="/team/:id" element={<TeamMemberDetail />} />
-          {/* Fallback route */}
           <Route path="*" element={<Home />} />
         </Routes>
       </main>
       <Footer />
+      <ScrollToTopButton />
+      <WhatsAppButton />
     </BrowserRouter>
   );
 }

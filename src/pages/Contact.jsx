@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { SEOHead } from '../components/SEOHead';
-import { Sparkles, Send, CheckCircle2, AlertCircle, Loader2, Mail, ExternalLink } from 'lucide-react';
+import { PageHeader } from '../components/PageHeader';
+import { Send, CheckCircle2, AlertCircle, Mail, Loader2, ExternalLink, MapPin, Clock } from 'lucide-react';
 
 export const Contact = () => {
   const [formData, setFormData] = useState({
@@ -9,17 +10,15 @@ export const Contact = () => {
     subject: '',
     message: ''
   });
-
-  const [formStatus, setFormStatus] = useState(null); // 'loading', 'success', 'error'
+  const [formStatus, setFormStatus] = useState('idle');
   const [errorMessage, setErrorMessage] = useState('');
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
   const generateMailtoUri = () => {
-    const subject = encodeURIComponent(`Website Inquiry: ${formData.subject} - ${formData.name}`);
+    const subject = encodeURIComponent(`MYSTRIO Contact: ${formData.subject || 'General Inquiry'}`);
     const bodyText = encodeURIComponent(
 `Full Name: ${formData.name}
 Email Address: ${formData.email}
@@ -95,81 +94,79 @@ ${formData.message}
         }]}
       />
 
-      {/* Hero Section */}
-      <section className="section-dark bg-grid-pattern" style={{ paddingTop: '5.5rem', paddingBottom: '3.5rem', textAlign: 'center' }}>
-        <div className="container">
-          <div className="badge-pill-coral" style={{ margin: '0 auto 1.25rem auto' }}>
-            <Sparkles size={14} />
-            <span>GET IN TOUCH</span>
+      <PageHeader
+        title="CONTACT"
+        subtitle="Reach out for partnerships, product demos, investment discussions, or direct inquiries."
+        breadcrumbs={[{ label: 'Contact' }]}
+      />
+
+      {/* 01 Say Hello! — Office & Direct Desk Info */}
+      <section className="uon-section">
+        <div className="uon-container">
+          <div className="uon-section-title">
+            <span className="uon-num">01</span>
+            <h2>say hello !</h2>
+            <h6>Connect directly with our founding team and engineering desk.</h6>
           </div>
 
-          <h1 style={{ fontSize: 'clamp(2.25rem, 4.5vw, 3.75rem)', fontWeight: 800, color: '#FFFFFF', marginBottom: '1.25rem' }}>
-            Let's Build <span className="text-gradient-brand">Something Together</span>
-          </h1>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '24px', marginBottom: '56px' }}>
+            <div className="uon-card">
+              <Mail size={26} color="#2563eb" style={{ marginBottom: '14px' }} />
+              <h4 style={{ fontSize: '13px', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', color: '#0f172a', marginBottom: '8px' }}>
+                OFFICIAL EMAIL
+              </h4>
+              <p style={{ marginBottom: '8px' }}>Direct inbox for partnerships and product inquiries.</p>
+              <a href="mailto:mystriotechnologies@gmail.com" style={{ fontWeight: 700, color: '#2563eb' }}>
+                mystriotechnologies@gmail.com
+              </a>
+            </div>
 
-          <p style={{ fontSize: '1.2rem', color: 'var(--text-muted-dark)', maxWidth: '650px', margin: '0 auto 1.5rem auto', lineHeight: 1.6 }}>
-            Have an idea, question, collaboration opportunity, or feedback? Contact founders Atharsh S, Ajay KS, and Akash P.
-          </p>
+            <div className="uon-card">
+              <MapPin size={26} color="#2563eb" style={{ marginBottom: '14px' }} />
+              <h4 style={{ fontSize: '13px', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', color: '#0f172a', marginBottom: '8px' }}>
+                HEADQUARTERS
+              </h4>
+              <p>MYSTRIO Technologies, Innovation Hub, India — Building digital platforms globally.</p>
+            </div>
 
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.6rem', padding: '0.5rem 1.25rem', borderRadius: '50px', background: 'rgba(0, 216, 255, 0.08)', border: '1px solid rgba(0, 216, 255, 0.2)', fontSize: '0.9rem', color: '#00D8FF' }}>
-            <Mail size={16} />
-            <span>Official Email: <strong>mystriotechnologies@gmail.com</strong></span>
+            <div className="uon-card">
+              <Clock size={26} color="#2563eb" style={{ marginBottom: '14px' }} />
+              <h4 style={{ fontSize: '13px', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', color: '#0f172a', marginBottom: '8px' }}>
+                RESPONSE HOURS
+              </h4>
+              <p>Monday – Friday: 09:00 – 19:00 IST<br />Saturday: 10:00 – 16:00 IST</p>
+            </div>
           </div>
-        </div>
-      </section>
 
-      {/* Contact Form Section */}
-      <section className="section-dark" style={{ paddingTop: 0, paddingBottom: '6rem' }}>
-        <div className="container">
-          <div 
-            className="card-dark" 
-            style={{ 
-              maxWidth: '750px', 
-              margin: '0 auto', 
-              padding: '3rem 2.5rem',
-              borderColor: 'rgba(0, 216, 255, 0.3)'
-            }}
-          >
+          {/* Contact Form Card */}
+          <div style={{ backgroundColor: '#f8fafc', padding: '48px 40px', border: '1px solid var(--uon-border)' }}>
+            <div className="uon-section-title" style={{ marginBottom: '32px' }}>
+              <span className="uon-num">02</span>
+              <h2>send a message</h2>
+            </div>
+
             {formStatus === 'success' ? (
-              <div style={{ textAlign: 'center', padding: '2rem 1rem' }}>
-                <div style={{
-                  width: '64px',
-                  height: '64px',
-                  borderRadius: '50%',
-                  background: 'rgba(16, 185, 129, 0.15)',
-                  color: '#10B981',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  margin: '0 auto 1.5rem auto'
-                }}>
-                  <CheckCircle2 size={32} />
-                </div>
-
-                <h3 style={{ fontSize: '1.6rem', color: '#FFFFFF', marginBottom: '0.75rem', fontWeight: 800 }}>
-                  Message Sent Successfully!
+              <div style={{ textAlign: 'center', padding: '24px 0' }}>
+                <CheckCircle2 size={48} color="#2ca549" style={{ margin: '0 auto 16px' }} />
+                <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '28px', color: '#0f172a', marginBottom: '10px' }}>
+                  Message Delivered!
                 </h3>
-
-                <p style={{ fontSize: '1rem', color: 'var(--text-muted-dark)', lineHeight: 1.6, maxWidth: '520px', margin: '0 auto 1.5rem auto' }}>
-                  Thank you <strong>{formData.name}</strong> for reaching out to Mystrio. Your message has been sent to <strong>mystriotechnologies@gmail.com</strong>.
+                <p style={{ maxWidth: '520px', margin: '0 auto 24px' }}>
+                  Thank you <strong>{formData.name}</strong> for reaching out to MYSTRIO. Your message
+                  has been sent to <strong>mystriotechnologies@gmail.com</strong>.
                 </p>
-
-                <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-                  <a 
-                    href={generateMailtoUri()} 
-                    className="btn btn-outline-dark" 
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
-                  >
-                    <ExternalLink size={16} />
+                <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', flexWrap: 'wrap' }}>
+                  <a href={generateMailtoUri()} className="uon-outline-btn">
+                    <ExternalLink size={15} />
                     <span>Open in Email App</span>
                   </a>
-
-                  <button 
+                  <button
+                    type="button"
+                    className="uon-coral-btn"
                     onClick={() => {
-                      setFormStatus(null);
                       setFormData({ name: '', email: '', subject: '', message: '' });
-                    }} 
-                    className="btn btn-coral"
+                      setFormStatus('idle');
+                    }}
                   >
                     Send Another Message
                   </button>
@@ -178,94 +175,79 @@ ${formData.message}
             ) : (
               <form onSubmit={handleSubmit}>
                 {formStatus === 'error' && errorMessage && (
-                  <div style={{ 
-                    display: 'flex', 
-                    alignItems: 'center', 
-                    gap: '0.6rem', 
-                    color: '#FF5252', 
-                    background: 'rgba(255, 82, 82, 0.1)', 
-                    border: '1px solid rgba(255, 82, 82, 0.3)',
-                    padding: '0.85rem 1.25rem',
-                    borderRadius: '0.75rem',
-                    marginBottom: '1.5rem',
-                    fontSize: '0.9rem'
-                  }}>
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '10px',
+                      padding: '14px 18px',
+                      backgroundColor: 'rgba(241, 41, 60, 0.08)',
+                      border: '1px solid #f1293c',
+                      color: '#f1293c',
+                      fontSize: '14px',
+                      marginBottom: '20px',
+                    }}
+                  >
                     <AlertCircle size={18} />
                     <span>{errorMessage}</span>
                   </div>
                 )}
 
-                <div className="grid-2" style={{ gap: '1.25rem', marginBottom: '1.25rem' }}>
-                  <div>
-                    <label className="form-label" style={{ color: '#FFFFFF' }}>Your Name *</label>
-                    <input 
-                      type="text" 
-                      name="name" 
-                      required
-                      placeholder="e.g. Alex Morgan"
-                      value={formData.name}
-                      onChange={handleChange}
-                      className="form-input"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="form-label" style={{ color: '#FFFFFF' }}>Your Email *</label>
-                    <input 
-                      type="email" 
-                      name="email" 
-                      required
-                      placeholder="e.g. alex@example.com"
-                      value={formData.email}
-                      onChange={handleChange}
-                      className="form-input"
-                    />
-                  </div>
+                <div className="uon-form-row-2">
+                  <input
+                    type="text"
+                    name="name"
+                    required
+                    placeholder="Your Name *"
+                    className="uon-input"
+                    value={formData.name}
+                    onChange={handleChange}
+                  />
+                  <input
+                    type="email"
+                    name="email"
+                    required
+                    placeholder="Your Email *"
+                    className="uon-input"
+                    value={formData.email}
+                    onChange={handleChange}
+                  />
                 </div>
 
-                <div style={{ marginBottom: '1.25rem' }}>
-                  <label className="form-label" style={{ color: '#FFFFFF' }}>Subject *</label>
-                  <input 
-                    type="text" 
-                    name="subject" 
+                <div style={{ marginBottom: '18px' }}>
+                  <input
+                    type="text"
+                    name="subject"
                     required
-                    placeholder="What would you like to discuss?"
+                    placeholder="Subject (e.g., Partnership, Demo, Inquiry) *"
+                    className="uon-input"
                     value={formData.subject}
                     onChange={handleChange}
-                    className="form-input"
                   />
                 </div>
 
-                <div style={{ marginBottom: '1.75rem' }}>
-                  <label className="form-label" style={{ color: '#FFFFFF' }}>Message *</label>
-                  <textarea 
-                    name="message" 
+                <div style={{ marginBottom: '24px' }}>
+                  <textarea
+                    name="message"
                     required
-                    rows={4}
-                    placeholder="Tell us about your idea, feedback, or collaboration interest..."
+                    placeholder="Tell us about your project, partnership idea, or inquiry *"
+                    className="uon-textarea"
                     value={formData.message}
                     onChange={handleChange}
-                    className="form-textarea"
                   />
                 </div>
 
-                <button 
-                  type="submit" 
+                <button
+                  type="submit"
+                  className="uon-coral-btn"
                   disabled={formStatus === 'loading'}
-                  className="btn btn-coral" 
-                  style={{ width: '100%', padding: '0.9rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}
                 >
-                  {formStatus === 'loading' ? (
-                    <>
-                      <Loader2 size={18} style={{ animation: 'spin 1s linear infinite' }} />
-                      <span>Dispatching Message...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Send size={16} />
-                      <span>Send Message to mystriotechnologies@gmail.com</span>
-                    </>
-                  )}
+                  {formStatus === 'loading' ? <Loader2 size={16} /> : <Send size={15} />}
+                  <span>
+                    {formStatus === 'loading'
+                      ? 'Sending Message...'
+                      : 'Send Message to mystriotechnologies@gmail.com'}
+                  </span>
                 </button>
               </form>
             )}
@@ -275,4 +257,3 @@ ${formData.message}
     </>
   );
 };
-

@@ -1,116 +1,184 @@
 import React from 'react';
-import { Globe, Mail, Share2, MessageSquare } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { MapPin, Clock, Headphones, Mail, Globe } from 'lucide-react';
+import { GithubIcon, LinkedinIcon, TwitterIcon } from './SocialIcons';
 import logoFull from '../assets/logo_full.png';
 
 export const Footer = () => {
   return (
-    <footer 
-      style={{ 
-        backgroundColor: '#0B0E17', 
-        borderTop: '1px solid rgba(255, 255, 255, 0.08)', 
-        paddingTop: '5rem',
-        paddingBottom: '3rem',
-        color: '#94A3B8',
-        position: 'relative',
-        zIndex: 2
-      }}
-    >
-      <div className="container">
-        {/* Top 4-Column Layout */}
-        <div className="grid-4" style={{ gap: '3rem', marginBottom: '4rem' }}>
-          
-          {/* Column 1: Brand Info */}
-          <div>
-            <Link to="/" style={{ display: 'inline-block', marginBottom: '1.25rem', textDecoration: 'none' }}>
-              <img 
-                src={logoFull} 
-                alt="Mystrio" 
-                style={{ 
-                  height: '42px', 
-                  width: 'auto', 
-                  display: 'block',
-                  filter: 'drop-shadow(0 2px 14px rgba(0, 195, 255, 0.2))'
-                }} 
-              />
-            </Link>
+    <footer>
+      {/* Band 1: White 3-Column Info Strip */}
+      <div className="uon-footer-info-strip">
+        <div className="uon-container">
+          <div className="uon-footer-info-grid">
+            <div className="uon-footer-info-col">
+              <MapPin size={32} strokeWidth={1.5} className="icon" />
+              <div>
+                <h4>address infos</h4>
+                <p>
+                  MYSTRIO Technologies HQ, Innovation Hub, India — Engineering Digital Products
+                  Worldwide.
+                </p>
+              </div>
+            </div>
 
-            <p style={{ fontSize: '0.9rem', lineHeight: 1.6, marginBottom: '1.5rem', color: '#94A3B8' }}>
-              MYSTRIO is an emerging technology brand building innovative digital solutions
-              using AI, software and modern technology.
-            </p>
+            <div className="uon-footer-info-col">
+              <Clock size={32} strokeWidth={1.5} className="icon" />
+              <div>
+                <h4>working hours</h4>
+                <p>
+                  Monday to Friday 09:00 to 19:00 IST
+                  <br />
+                  Saturday 10:00 to 16:00 IST
+                </p>
+              </div>
+            </div>
 
-            <div style={{ display: 'flex', gap: '0.8rem' }}>
-              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" style={{ width: '38px', height: '38px', borderRadius: '50%', background: 'rgba(255, 255, 255, 0.05)', border: '1px solid rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#FFFFFF', transition: 'all 0.2s ease' }}>
-                <Globe size={18} />
-              </a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" style={{ width: '38px', height: '38px', borderRadius: '50%', background: 'rgba(255, 255, 255, 0.05)', border: '1px solid rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#FFFFFF', transition: 'all 0.2s ease' }}>
-                <Share2 size={18} />
-              </a>
-              <a href="mailto:mystriotechnologies@gmail.com" title="Email mystriotechnologies@gmail.com" style={{ width: '38px', height: '38px', borderRadius: '50%', background: 'rgba(255, 255, 255, 0.05)', border: '1px solid rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#FFFFFF', transition: 'all 0.2s ease' }}>
-                <Mail size={18} />
-              </a>
+            <div className="uon-footer-info-col">
+              <Headphones size={32} strokeWidth={1.5} className="icon" />
+              <div>
+                <h4>support center</h4>
+                <p>
+                  Need help or want to collaborate? Reach our team via{' '}
+                  <a href="mailto:mystriotechnologies@gmail.com">e-mail</a> or{' '}
+                  <Link to="/contact">contact desk</Link>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Band 2: Main Deep Navy Footer (#0f172a) */}
+      <div className="uon-footer-main">
+        <div className="uon-container">
+          <div className="uon-footer-grid">
+            {/* Col 1: Brand Logo & Blurb */}
+            <div>
+              <Link to="/" style={{ display: 'inline-block', marginBottom: '20px' }}>
+                <img
+                  src={logoFull}
+                  alt="MYSTRIO"
+                  style={{ height: '38px', width: 'auto', objectFit: 'contain' }}
+                />
+              </Link>
+              <p
+                style={{
+                  color: 'rgba(255,255,255,0.72)',
+                  fontSize: '13.5px',
+                  lineHeight: '24px',
+                  maxWidth: '300px',
+                }}
+              >
+                MYSTRIO is an emerging technology brand focused on building innovative digital
+                solutions using AI, modern software, and purposeful design.
+              </p>
+            </div>
+
+            {/* Col 2: Navigation */}
+            <div>
+              <h5>Navigation</h5>
+              <ul className="uon-footer-links">
+                <li><Link to="/">Home</Link></li>
+                <li><Link to="/about">About MYSTRIO</Link></li>
+                <li><Link to="/team">Founding Team</Link></li>
+                <li><Link to="/blog">Insights &amp; News</Link></li>
+                <li><Link to="/careers">Careers</Link></li>
+                <li><Link to="/contact">Contact</Link></li>
+              </ul>
+            </div>
+
+            {/* Col 3: Solutions */}
+            <div>
+              <h5>Solutions</h5>
+              <ul className="uon-footer-links">
+                <li><Link to="/products">All Products</Link></li>
+                <li><Link to="/products/groomer">Groomer (AI Booking)</Link></li>
+                <li><Link to="/products/broker-hub">Broker Hub (Platform)</Link></li>
+                <li><Link to="/products/foodshare">FoodShare (Social Impact)</Link></li>
+                <li><Link to="/products/remix">Remix (Media Streaming)</Link></li>
+              </ul>
+            </div>
+
+            {/* Col 4: Contact & Socials */}
+            <div style={{ textAlign: 'left' }}>
+              <h5>Connect With Us</h5>
+              <div
+                style={{
+                  fontSize: '18px',
+                  fontWeight: 800,
+                  color: '#ffffff',
+                  marginBottom: '8px',
+                  wordBreak: 'break-word',
+                }}
+              >
+                mystriotechnologies@gmail.com
+              </div>
+              <p
+                style={{
+                  fontSize: '13px',
+                  color: 'rgba(255,255,255,0.68)',
+                  marginBottom: '20px',
+                }}
+              >
+                Direct inquiries, partnerships &amp; product previews.
+              </p>
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+                <a
+                  href="https://github.com/Atharsh1554/Mystrio"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: '#ffffff' }}
+                  aria-label="GitHub"
+                >
+                  <GithubIcon size={17} />
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/atharsh-s-20462a282"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: '#ffffff' }}
+                  aria-label="LinkedIn"
+                >
+                  <LinkedinIcon size={17} />
+                </a>
+                <a
+                  href="https://twitter.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: '#ffffff' }}
+                  aria-label="Twitter"
+                >
+                  <TwitterIcon size={17} />
+                </a>
+                <a
+                  href="https://mystrio.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: '#ffffff' }}
+                  aria-label="Website"
+                >
+                  <Globe size={17} />
+                </a>
+                <a
+                  href="mailto:mystriotechnologies@gmail.com"
+                  style={{ color: '#ffffff' }}
+                  aria-label="Email"
+                >
+                  <Mail size={17} />
+                </a>
+              </div>
             </div>
           </div>
 
-
-          {/* Column 2: Our Products */}
-          <div>
-            <h4 style={{ color: '#FFFFFF', fontSize: '0.85rem', fontWeight: 800, marginBottom: '1.25rem', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-              OUR PRODUCTS
-            </h4>
-            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.9rem' }}>
-              <li><Link to="/products/groomer" style={{ color: '#94A3B8', transition: 'color 0.2s', textDecoration: 'none' }}>Groomer (AI Booking)</Link></li>
-              <li><Link to="/products/broker-hub" style={{ color: '#94A3B8', transition: 'color 0.2s', textDecoration: 'none' }}>Broker Hub (Digital Platform)</Link></li>
-              <li><Link to="/products/foodshare" style={{ color: '#94A3B8', transition: 'color 0.2s', textDecoration: 'none' }}>Foodshare (Food Waste)</Link></li>
-              <li><Link to="/products/remix" style={{ color: '#94A3B8', transition: 'color 0.2s', textDecoration: 'none' }}>Remix (Digital Streaming)</Link></li>
-            </ul>
+          {/* Band 3: Bottom Copyright Bar */}
+          <div className="uon-footer-bottom">
+            <div>
+              © 2026 Mystrio Technologies. All rights reserved.
+            </div>
+            <div>Engineered with precision</div>
           </div>
-
-          {/* Column 3: Company */}
-          <div>
-            <h4 style={{ color: '#FFFFFF', fontSize: '0.85rem', fontWeight: 800, marginBottom: '1.25rem', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-              COMPANY
-            </h4>
-            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.9rem' }}>
-              <li><Link to="/about" style={{ color: '#94A3B8', textDecoration: 'none' }}>About Us</Link></li>
-              <li><Link to="/about" style={{ color: '#94A3B8', textDecoration: 'none' }}>Founding Team</Link></li>
-              <li><Link to="/careers" style={{ color: '#94A3B8', textDecoration: 'none' }}>Careers &amp; Roles</Link></li>
-              <li><Link to="/contact" style={{ color: '#94A3B8', textDecoration: 'none' }}>Contact &amp; Inquiry</Link></li>
-            </ul>
-          </div>
-
-          {/* Column 4: Legal & Notice */}
-          <div>
-            <h4 style={{ color: '#FFFFFF', fontSize: '0.85rem', fontWeight: 800, marginBottom: '1.25rem', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-              LEGAL & NOTICE
-            </h4>
-            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.9rem' }}>
-              <li><span style={{ color: '#64748B', cursor: 'pointer' }}>Privacy Policy</span></li>
-              <li><span style={{ color: '#64748B', cursor: 'pointer' }}>Terms of Service</span></li>
-              <li><span style={{ color: '#64748B', cursor: 'pointer' }}>Cookie Settings</span></li>
-              <li><span style={{ color: '#64748B', cursor: 'pointer' }}>Trademark Guidelines</span></li>
-            </ul>
-          </div>
-
-        </div>
-
-        {/* Bottom Bar */}
-        <div 
-          style={{ 
-            borderTop: '1px solid rgba(255, 255, 255, 0.08)', 
-            paddingTop: '2rem',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            flexWrap: 'wrap',
-            gap: '1rem',
-            fontSize: '0.85rem',
-            color: '#64748B'
-          }}
-        >
-          <p>© {new Date().getFullYear()} Mystrio. All rights reserved. Built by Atharsh S, Ajay KS, Akash P, and Kishore D.</p>
-          <p>Engineered with absolute simplicity</p>
         </div>
       </div>
     </footer>

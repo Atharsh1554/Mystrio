@@ -2,10 +2,12 @@ import founderAtharshImg from '../assets/founder_atharsh.jpg';
 import founderAkashImg from '../assets/founder_akash.jpg';
 import founderAjayImg from '../assets/founder_ajay.jpg';
 import teamKishoreImg from '../assets/team_kishore.jpg';
+import teamAshvanthImg from '../assets/team_ashvanth.jpg';
 
 export const TEAM_MEMBERS = [
   {
     id: 'atharsh-s',
+    isFounder: true,
     name: 'Atharsh S',
     role: 'Founder',
     roleTag: 'FOUNDER',
@@ -35,6 +37,7 @@ export const TEAM_MEMBERS = [
   },
   {
     id: 'akash-p',
+    isFounder: true,
     name: 'Akash P',
     role: 'Co-Founder',
     roleTag: 'CO-FOUNDER',
@@ -64,6 +67,7 @@ export const TEAM_MEMBERS = [
   },
   {
     id: 'ajay-ks',
+    isFounder: true,
     name: 'Ajay KS',
     role: 'Co-Founder',
     roleTag: 'CO-FOUNDER',
@@ -93,6 +97,7 @@ export const TEAM_MEMBERS = [
   },
   {
     id: 'kishore-d',
+    isFounder: false,
     name: 'Kishore D',
     role: 'Designing & Planning',
     roleTag: 'DESIGNING & PLANNING',
@@ -119,8 +124,39 @@ export const TEAM_MEMBERS = [
       github: 'https://github.com/mystrio',
       linkedin: 'https://www.linkedin.com/in/kishore-dhanasangu?utm_source=share_via&utm_content=profile&utm_medium=member_android'
     }
+  },
+  {
+    id: 'ashvanth-r',
+    isFounder: false,
+    name: 'Ashvanth R',
+    role: 'Software Developer',
+    roleTag: 'SOFTWARE DEVELOPER',
+    title: 'Software Developer',
+    focus: 'Full-Stack Software Development',
+    image: teamAshvanthImg,
+    bio: 'Software Developer contributing to modern web application engineering, feature implementation, and scalable backend services across MYSTRIO platforms.',
+    about: 'Ashvanth R is a Software Developer at MYSTRIO focused on building clean, responsive, and reliable software features across the company’s product ecosystem. He collaborates closely with the engineering and design teams to ship production-ready solutions.',
+    responsibilities: [
+      'Developing and maintaining responsive full-stack web features',
+      'Collaborating on API integrations and application performance optimization',
+      'Writing clean, maintainable, and testable production code',
+      'Supporting continuous releases across MYSTRIO digital platforms'
+    ],
+    skills: ['JavaScript & React', 'Full-Stack Development', 'REST APIs', 'Problem Solving', 'Git & CI/CD', 'Web Engineering'],
+    contributions: [
+      { name: 'MYSTRIO Ecosystem', role: 'Software Developer', desc: 'Building scalable frontend and backend features across active platforms' },
+      { name: 'Groomer', role: 'Engineering Contributor', desc: 'Supporting feature development and booking workflow enhancements' },
+      { name: 'Broker Hub', role: 'Engineering Contributor', desc: 'Contributing to marketplace UI and e-commerce workflow modules' }
+    ],
+    contact: {
+      email: 'mystriotechnologies@gmail.com',
+      github: 'https://github.com/Atharsh1554/Mystrio'
+    }
   }
 ];
+
+export const FOUNDING_MEMBERS = TEAM_MEMBERS.filter((m) => m.isFounder);
+export const CORE_TEAM_MEMBERS = TEAM_MEMBERS.filter((m) => !m.isFounder);
 
 export const getTeamMemberById = (id) => {
   return TEAM_MEMBERS.find((m) => m.id === id);
