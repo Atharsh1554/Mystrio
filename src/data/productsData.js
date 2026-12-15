@@ -53,7 +53,7 @@ export const PRODUCTS = {
     name: 'BROKER HUB',
     icon: '🤝',
     tagline: 'Multi-Seller E-Commerce Platform (In Partnership)',
-    liveUrl: 'https://new-brokerhub.vercel.app/',
+    liveUrl: 'https://www.hendrixbrokerhub.in/',
     shortDescription: 'A partnership e-commerce platform that connects multiple sellers to multiple customers in one unified marketplace.',
     fullDescription: 'Built in partnership under the MYSTRIO ecosystem, BROKER HUB is an e-commerce platform designed to connect multiple sellers directly with multiple customers — enabling seamless product discovery, transparent ordering, and reliable marketplace commerce.',
     status: 'Live Platform',

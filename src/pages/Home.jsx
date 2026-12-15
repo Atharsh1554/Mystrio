@@ -225,7 +225,7 @@ export const Home = () => {
       status: 'LIVE',
       image: brokerhubImg,
       path: '/products/broker-hub',
-      liveUrl: 'https://new-brokerhub.vercel.app/',
+      liveUrl: 'https://www.hendrixbrokerhub.in/',
       description:
         'A partnership e-commerce platform connecting multiple sellers to multiple customers with unified storefronts, transparent ordering, and seamless commerce.',
       fullDescription:
