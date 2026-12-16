@@ -17,17 +17,28 @@ export const About = () => {
   return (
     <>
       <SEOHead
-        title="About MYSTRIO | Technology & Innovation"
-        description="Learn about MYSTRIO — an emerging technology brand founded by Atharsh S, Akash P, and Ajay KS, building innovative AI and software solutions."
+        title="About MYSTRIO Technologies | Founders, Vision & Innovation"
+        description="Learn about MYSTRIO Technologies — founded by Atharsh S, Akash P, and Ajay KS across Trivandrum, Chennai, and Nagercoil, building BrokerHub, Groomer, FoodShare, and Remix."
+        keywords="About MYSTRIO, MYSTRIO Technologies, Atharsh S Founder, Akash P Co-Founder, Ajay KS Co-Founder, MYSTRIO India, Trivandrum, Chennai, Nagercoil"
         canonical="/about"
-        jsonLd={[{
-          '@context': 'https://schema.org',
-          '@type': 'AboutPage',
-          name: 'About MYSTRIO',
-          url: 'https://mystrio.vercel.app/about',
-          description: 'Learn about MYSTRIO — an emerging technology brand founded by Atharsh S, Akash P, and Ajay KS, building innovative AI and software solutions.',
-          isPartOf: { '@type': 'WebSite', name: 'MYSTRIO', url: 'https://mystrio.vercel.app/' }
-        }]}
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'AboutPage',
+            name: 'About MYSTRIO Technologies',
+            url: 'https://mystrio.vercel.app/about',
+            description: 'Learn about MYSTRIO Technologies — founded by Atharsh S, Akash P, and Ajay KS.',
+            isPartOf: { '@type': 'WebSite', name: 'MYSTRIO', url: 'https://mystrio.vercel.app/' },
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://mystrio.vercel.app/' },
+              { '@type': 'ListItem', position: 2, name: 'About Us', item: 'https://mystrio.vercel.app/about' },
+            ],
+          },
+        ]}
       />
 
       <PageHeader

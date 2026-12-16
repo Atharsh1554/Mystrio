@@ -19,9 +19,41 @@ export const TeamMemberDetail = () => {
   return (
     <>
       <SEOHead
-        title={`${member.name} — ${member.title} | MYSTRIO`}
-        description={`${member.name} is ${member.role} at MYSTRIO focusing on ${member.focus}.`}
+        title={`${member.name} — ${member.title} | MYSTRIO Technologies`}
+        description={`${member.name} is ${member.role} at MYSTRIO Technologies focusing on ${member.focus}. ${member.bio}`}
+        keywords={`${member.name}, ${member.name} MYSTRIO, ${member.role}, ${member.title}, ${member.skills.join(', ')}, MYSTRIO Technologies`}
         canonical={`/team/${member.id}`}
+        ogType="profile"
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'ProfilePage',
+            url: `https://mystrio.vercel.app/team/${member.id}`,
+            mainEntity: {
+              '@type': 'Person',
+              name: member.name,
+              jobTitle: member.title,
+              description: member.about,
+              knowsAbout: member.skills,
+              url: `https://mystrio.vercel.app/team/${member.id}`,
+              sameAs: [member.contact.linkedin, member.contact.github].filter(Boolean),
+              worksFor: {
+                '@type': 'Organization',
+                name: 'MYSTRIO Technologies',
+                url: 'https://mystrio.vercel.app/',
+              },
+            },
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://mystrio.vercel.app/' },
+              { '@type': 'ListItem', position: 2, name: 'Team', item: 'https://mystrio.vercel.app/team' },
+              { '@type': 'ListItem', position: 3, name: member.name, item: `https://mystrio.vercel.app/team/${member.id}` },
+            ],
+          },
+        ]}
       />
 
       <PageHeader

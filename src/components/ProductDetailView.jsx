@@ -22,19 +22,37 @@ export const ProductDetailView = ({ product }) => {
     <>
       <SEOHead
         title={`${product.name} by MYSTRIO | ${product.tagline}`}
-        description={product.shortDescription}
+        description={product.fullDescription || product.shortDescription}
+        keywords={`${product.name}, ${product.name} MYSTRIO, ${product.tags.join(', ')}, MYSTRIO Technologies, ${product.tagline}`}
         canonical={product.path}
-        jsonLd={[{
-          '@context': 'https://schema.org',
-          '@type': 'SoftwareApplication',
-          name: product.name,
-          url: product.liveUrl || `https://mystrio.vercel.app${product.path}`,
-          description: product.shortDescription,
-          applicationCategory: 'WebApplication',
-          operatingSystem: 'Web',
-          author: { '@type': 'Organization', name: 'MYSTRIO', url: 'https://mystrio.vercel.app/' },
-          ...(product.liveUrl ? { installUrl: product.liveUrl } : {})
-        }]}
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'SoftwareApplication',
+            name: product.name,
+            url: product.liveUrl || `https://mystrio.vercel.app${product.path}`,
+            description: product.fullDescription || product.shortDescription,
+            applicationCategory: 'WebApplication',
+            operatingSystem: 'Web',
+            featureList: product.features.map((f) => f.title),
+            offers: {
+              '@type': 'Offer',
+              price: '0',
+              priceCurrency: 'INR',
+            },
+            author: { '@type': 'Organization', name: 'MYSTRIO Technologies', url: 'https://mystrio.vercel.app/' },
+            ...(product.liveUrl ? { installUrl: product.liveUrl } : {}),
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://mystrio.vercel.app/' },
+              { '@type': 'ListItem', position: 2, name: 'Products', item: 'https://mystrio.vercel.app/products' },
+              { '@type': 'ListItem', position: 3, name: product.name, item: `https://mystrio.vercel.app${product.path}` },
+            ],
+          },
+        ]}
       />
 
       <PageHeader

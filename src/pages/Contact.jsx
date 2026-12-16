@@ -66,17 +66,28 @@ ${formData.message}
   return (
     <>
       <SEOHead
-        title="Contact MYSTRIO | Technology & Innovation"
-        description="Get in touch with MYSTRIO. Reach out for partnerships, investment, collaboration, or general enquiries at mystriotechnologies@gmail.com."
+        title="Contact MYSTRIO Technologies | Trivandrum, Chennai & Nagercoil"
+        description="Get in touch with MYSTRIO Technologies for partnerships, product demos, investment, or general enquiries at mystriotechnologies@gmail.com. Locations in Trivandrum, Chennai, and Nagercoil."
+        keywords="Contact MYSTRIO, MYSTRIO Technologies Email, mystriotechnologies@gmail.com, MYSTRIO Trivandrum, MYSTRIO Chennai, MYSTRIO Nagercoil"
         canonical="/contact"
-        jsonLd={[{
-          '@context': 'https://schema.org',
-          '@type': 'ContactPage',
-          name: 'Contact MYSTRIO',
-          url: 'https://mystrio.vercel.app/contact',
-          description: 'Get in touch with MYSTRIO for partnerships, investment, collaboration, or general enquiries at mystriotechnologies@gmail.com.',
-          isPartOf: { '@type': 'WebSite', name: 'MYSTRIO', url: 'https://mystrio.vercel.app/' }
-        }]}
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'ContactPage',
+            name: 'Contact MYSTRIO Technologies',
+            url: 'https://mystrio.vercel.app/contact',
+            description: 'Get in touch with MYSTRIO Technologies for partnerships, demos, or inquiries.',
+            isPartOf: { '@type': 'WebSite', name: 'MYSTRIO', url: 'https://mystrio.vercel.app/' },
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://mystrio.vercel.app/' },
+              { '@type': 'ListItem', position: 2, name: 'Contact', item: 'https://mystrio.vercel.app/contact' },
+            ],
+          },
+        ]}
       />
 
       <PageHeader

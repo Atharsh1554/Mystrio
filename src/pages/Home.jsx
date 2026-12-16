@@ -415,8 +415,9 @@ export const Home = () => {
     <>
       <motion.div className="uon-scroll-progress" style={{ scaleX }} aria-hidden="true" />
       <SEOHead
-        title="MYSTRIO | Technology & Innovation"
-        description="MYSTRIO is an emerging technology brand building innovative digital solutions using AI, software and modern technology."
+        title="MYSTRIO Technologies | AI, Software & Digital Innovation"
+        description="MYSTRIO Technologies builds innovative digital platforms including BrokerHub, Groomer, FoodShare, and Remix. Founded by Atharsh S, Akash P, and Ajay KS across Trivandrum, Chennai, and Nagercoil."
+        keywords="MYSTRIO, MYSTRIO Technologies, BrokerHub, Hendrix BrokerHub, Groomer AI, FoodShare, Remix, Atharsh S, Akash P, Ajay KS, Trivandrum, Chennai, Nagercoil"
         canonical="/"
         jsonLd={HOME_JSON_LD}
       />

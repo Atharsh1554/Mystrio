@@ -20,17 +20,43 @@ export const Products = () => {
   return (
     <>
       <SEOHead
-        title="MYSTRIO Products | Digital Innovation & Technology"
-        description="Explore MYSTRIO's digital product ecosystem — GROOMER, BROKER HUB, FOODSHARE, and REMIX. Innovative software and AI solutions built for real-world impact."
+        title="MYSTRIO Projects & Products | BrokerHub, Groomer, FoodShare & Remix"
+        description="Explore MYSTRIO Technologies' digital product portfolio — BrokerHub multi-seller e-commerce marketplace, Groomer AI booking, FoodShare waste-reduction network, and Remix streaming."
+        keywords="MYSTRIO Projects, MYSTRIO Products, BrokerHub, Hendrix BrokerHub, Groomer AI, FoodShare, Remix, MYSTRIO Technologies"
         canonical="/products"
-        jsonLd={[{
-          '@context': 'https://schema.org',
-          '@type': 'CollectionPage',
-          name: 'MYSTRIO Products',
-          url: 'https://mystrio.vercel.app/products',
-          description: "Explore MYSTRIO's digital product ecosystem — GROOMER, BROKER HUB, FOODSHARE, and REMIX.",
-          isPartOf: { '@type': 'WebSite', name: 'MYSTRIO', url: 'https://mystrio.vercel.app/' }
-        }]}
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'CollectionPage',
+            name: 'MYSTRIO Projects & Products',
+            url: 'https://mystrio.vercel.app/products',
+            description: "Explore MYSTRIO's digital product ecosystem — GROOMER, BROKER HUB, FOODSHARE, and REMIX.",
+            isPartOf: { '@type': 'WebSite', name: 'MYSTRIO', url: 'https://mystrio.vercel.app/' },
+            mainEntity: {
+              '@type': 'ItemList',
+              itemListElement: PRODUCT_LIST.map((p, idx) => ({
+                '@type': 'ListItem',
+                position: idx + 1,
+                item: {
+                  '@type': 'SoftwareApplication',
+                  name: p.name,
+                  description: p.shortDescription,
+                  url: `https://mystrio.vercel.app${p.path}`,
+                  applicationCategory: 'WebApplication',
+                  operatingSystem: 'Web',
+                },
+              })),
+            },
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://mystrio.vercel.app/' },
+              { '@type': 'ListItem', position: 2, name: 'Projects & Products', item: 'https://mystrio.vercel.app/products' },
+            ],
+          },
+        ]}
       />
 
       <PageHeader

@@ -9,9 +9,41 @@ export const Team = () => {
   return (
     <>
       <SEOHead
-        title="Team & Founders | MYSTRIO"
-        description="Meet the founders and engineering & design team behind MYSTRIO — Atharsh S, Akash P, Ajay KS, Kishore D, and Ashvanth R."
+        title="Founders & Team | MYSTRIO Technologies"
+        description="Meet the founders and engineering team behind MYSTRIO Technologies — Founder Atharsh S, Co-Founders Akash P and Ajay KS, Design Lead Kishore D, and Software Developer Ashvanth R."
+        keywords="MYSTRIO Founders, Atharsh S, Akash P, Ajay KS, Kishore D, Ashvanth R, MYSTRIO Team, MYSTRIO Technologies Leadership"
         canonical="/team"
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'CollectionPage',
+            name: 'MYSTRIO Founders & Team',
+            url: 'https://mystrio.vercel.app/team',
+            description: 'Meet the founders, engineers, and designers building MYSTRIO Technologies.',
+            mainEntity: {
+              '@type': 'ItemList',
+              itemListElement: [...FOUNDING_MEMBERS, ...CORE_TEAM_MEMBERS].map((m, idx) => ({
+                '@type': 'ListItem',
+                position: idx + 1,
+                item: {
+                  '@type': 'Person',
+                  name: m.name,
+                  jobTitle: m.title,
+                  url: `https://mystrio.vercel.app/team/${m.id}`,
+                  worksFor: { '@type': 'Organization', name: 'MYSTRIO Technologies' },
+                },
+              })),
+            },
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://mystrio.vercel.app/' },
+              { '@type': 'ListItem', position: 2, name: 'Founders & Team', item: 'https://mystrio.vercel.app/team' },
+            ],
+          },
+        ]}
       />
 
       <PageHeader

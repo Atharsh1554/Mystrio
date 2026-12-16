@@ -107,9 +107,27 @@ ${formData.coverNote || 'N/A'}
   return (
     <>
       <SEOHead
-        title="Careers at MYSTRIO | Technology & Innovation"
-        description="Join MYSTRIO and build the future of technology. Explore open roles in software engineering, AI, design, and product growth."
+        title="Careers at MYSTRIO Technologies | Engineering, AI & Design Roles"
+        description="Join MYSTRIO Technologies and build the future of digital products. Explore open roles in Full-Stack Engineering, AI/ML, UI/UX Design, and Product Growth."
+        keywords="MYSTRIO Careers, MYSTRIO Jobs, Software Engineer Jobs India, AI Engineer, UI UX Designer, MYSTRIO Technologies"
         canonical="/careers"
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'WebPage',
+            name: 'Careers at MYSTRIO Technologies',
+            url: 'https://mystrio.vercel.app/careers',
+            description: 'Explore open engineering, AI, design, and growth roles at MYSTRIO Technologies.',
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://mystrio.vercel.app/' },
+              { '@type': 'ListItem', position: 2, name: 'Careers', item: 'https://mystrio.vercel.app/careers' },
+            ],
+          },
+        ]}
       />
 
       <PageHeader
