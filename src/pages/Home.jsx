@@ -1045,13 +1045,22 @@ export const Home = () => {
               >
                 <div>
                   <span className="uon-news-cat">{post.category}</span>
-                  <h4>{post.title}</h4>
-                  <span className="uon-news-date">{post.date}</span>
+                  <h4>
+                    <Link
+                      to={`/blog/${post.slug}`}
+                      style={{ color: 'inherit', textDecoration: 'none' }}
+                    >
+                      {post.title}
+                    </Link>
+                  </h4>
+                  <span className="uon-news-date">
+                    Published <time dateTime={post.publishedDate}>{post.date}</time>
+                  </span>
                   <p>{post.summary}</p>
                 </div>
                 <div>
                   <Link
-                    to="/blog"
+                    to={`/blog/${post.slug}`}
                     className="uon-circle-arrow"
                     aria-label={`Read ${post.title}`}
                   >

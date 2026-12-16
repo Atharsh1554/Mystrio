@@ -68,7 +68,7 @@ export const Navbar = () => {
         title: b.title,
         subtitle: b.category,
         type: 'Blog',
-        path: '/blog',
+        path: `/blog/${b.slug}`,
       })),
     ];
     return items.filter(

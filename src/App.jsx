@@ -14,6 +14,7 @@ import { ProductFoodshare } from './pages/ProductFoodshare';
 import { ProductRemix } from './pages/ProductRemix';
 import { Careers } from './pages/Careers';
 import { Blog } from './pages/Blog';
+import { BlogPost } from './pages/BlogPost';
 import { Contact } from './pages/Contact';
 import { Team } from './pages/Team';
 import { TeamMemberDetail } from './pages/TeamMemberDetail';
@@ -44,6 +45,7 @@ export function App() {
           <Route path="/products/remix" element={<ProductRemix />} />
           <Route path="/careers" element={<Careers />} />
           <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/team" element={<Team />} />
           <Route path="/team/:id" element={<TeamMemberDetail />} />

@@ -1,15 +1,17 @@
 User-agent: *
 
-# Allow all public pages
+# Allow all public pages & blog article sub-pages
 Allow: /
 Allow: /about
+Allow: /team
 Allow: /products
 Allow: /products/groomer
 Allow: /products/broker-hub
 Allow: /products/foodshare
 Allow: /products/remix
-Allow: /careers
 Allow: /blog
+Allow: /blog/
+Allow: /careers
 Allow: /contact
 
 # Block non-public / internal paths

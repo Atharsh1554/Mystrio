@@ -24,9 +24,13 @@ const DEFAULT_DESCRIPTION =
 export const SEOHead = ({
   title,
   description,
+  keywords,
   canonical,
   ogImage,
   ogType = 'website',
+  publishedTime,
+  modifiedTime,
+  author,
   noindex = false,
   jsonLd,
 }) => {
@@ -70,11 +74,16 @@ export const SEOHead = ({
 
     // ── Primary meta ────────────────────────────────────────────────────────
     setMeta('meta[name="description"]', 'name', 'description', resolvedDescription);
+    if (keywords) {
+      setMeta('meta[name="keywords"]', 'name', 'keywords', keywords);
+    }
     setMeta(
       'meta[name="robots"]',
       'name',
       'robots',
-      noindex ? 'noindex, nofollow' : 'index, follow'
+      noindex
+        ? 'noindex, nofollow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
     );
 
     // ── Canonical ───────────────────────────────────────────────────────────
@@ -89,6 +98,15 @@ export const SEOHead = ({
     setMeta('meta[property="og:image"]', 'property', 'og:image', resolvedImage);
     setMeta('meta[property="og:image:alt"]', 'property', 'og:image:alt', resolvedTitle);
     setMeta('meta[property="og:locale"]', 'property', 'og:locale', 'en_US');
+    if (publishedTime) {
+      setMeta('meta[property="article:published_time"]', 'property', 'article:published_time', publishedTime);
+    }
+    if (modifiedTime || publishedTime) {
+      setMeta('meta[property="article:modified_time"]', 'property', 'article:modified_time', modifiedTime || publishedTime);
+    }
+    if (author) {
+      setMeta('meta[property="article:author"]', 'property', 'article:author', author);
+    }
 
     // ── Twitter / X Card ────────────────────────────────────────────────────
     setMeta('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image');
@@ -117,7 +135,7 @@ export const SEOHead = ({
         document.head.appendChild(script);
       });
     }
-  }, [title, description, canonical, ogImage, ogType, noindex, jsonLd]);
+  }, [title, description, keywords, canonical, ogImage, ogType, publishedTime, modifiedTime, author, noindex, jsonLd]);
 
   return null;
 };
