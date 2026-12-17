@@ -978,9 +978,10 @@ p {
   border-right: 1px solid var(--uon-border);
   transition: var(--transition);
   display: block;
+  height: 100%;
 }
 
-.uon-featured-card:last-child {
+.uon-featured-grid > :last-child .uon-featured-card {
   border-right: none;
 }
 

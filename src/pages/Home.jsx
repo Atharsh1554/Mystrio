@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
 import { ProductModal } from '../components/ProductModal';
+import { MystrioReelPlayer, InlineMystrioReel } from '../components/MystrioReelPlayer';
 import { submitMystrioForm, buildWhatsAppLink } from '../utils/submitForm';
 import { TEAM_MEMBERS } from '../data/teamData';
 import { BLOG_POSTS } from '../data/blogData';
@@ -520,6 +521,20 @@ export const Home = () => {
         <div className="uon-container">
           <div className="uon-featured-grid">
             <Reveal delay={0.04} y={20}>
+              <Link to="/products" className="uon-featured-card">
+                <h3>ai platforms</h3>
+                <p>
+                  Intelligent software ecosystems including FoodShare and Remix — engineered with
+                  modern AI and human-centric design.
+                </p>
+                <span className="arrow-link">
+                  <span>Explore Platforms</span>
+                  <ArrowRight size={16} />
+                </span>
+              </Link>
+            </Reveal>
+
+            <Reveal delay={0.12} y={20}>
               <Link to="/products/groomer" className="uon-featured-card">
                 <h3>ai &amp; grooming</h3>
                 <p>
@@ -533,7 +548,7 @@ export const Home = () => {
               </Link>
             </Reveal>
 
-            <Reveal delay={0.12} y={20}>
+            <Reveal delay={0.2} y={20}>
               <Link to="/products/broker-hub" className="uon-featured-card">
                 <h3>multi-seller commerce</h3>
                 <p>
@@ -542,20 +557,6 @@ export const Home = () => {
                 </p>
                 <span className="arrow-link">
                   <span>Explore Broker Hub</span>
-                  <ArrowRight size={16} />
-                </span>
-              </Link>
-            </Reveal>
-
-            <Reveal delay={0.2} y={20}>
-              <Link to="/products/foodshare" className="uon-featured-card">
-                <h3>tech for impact</h3>
-                <p>
-                  Hyper-local food redistribution networks and next-gen streaming experiences built
-                  for scalable community value.
-                </p>
-                <span className="arrow-link">
-                  <span>Explore FoodShare</span>
                   <ArrowRight size={16} />
                 </span>
               </Link>
@@ -652,18 +653,10 @@ export const Home = () => {
         </div>
       </section>
 
-      {/* ── SECTION 02: INTRODUCTION (50/50 SPLIT + VIDEO + ODOMETERS) ────── */}
+      {/* ── SECTION 02: INTRODUCTION (50/50 SPLIT + LIVE LOOPING SHOWCASE REEL) ────── */}
       <section className="uon-side-split">
         <div className="uon-side-media">
-          <img src={missionImg} alt="MYSTRIO Team & Mission" />
-          <button
-            type="button"
-            className="uon-play-btn"
-            onClick={() => setVideoOpen(true)}
-            aria-label="Play MYSTRIO introduction video"
-          >
-            <Play size={30} fill="currentColor" style={{ marginLeft: '4px' }} />
-          </button>
+          <InlineMystrioReel onExpand={() => setVideoOpen(true)} />
         </div>
 
         <div className="uon-side-content">
@@ -1278,75 +1271,8 @@ export const Home = () => {
       {/* Product Quick-Preview Modal */}
       <ProductModal product={selectedProduct} onClose={() => setSelectedProduct(null)} />
 
-      {/* Video Lightbox Modal (Ready for User's Uploaded Promo Video) */}
-      {videoOpen && (
-        <div
-          style={{
-            position: 'fixed',
-            inset: 0,
-            zIndex: 2600,
-            backgroundColor: 'rgba(38, 45, 87, 0.9)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '24px',
-          }}
-          onClick={() => setVideoOpen(false)}
-        >
-          <div
-            style={{
-              backgroundColor: '#0f172a',
-              maxWidth: '820px',
-              width: '100%',
-              padding: '44px 36px',
-              position: 'relative',
-              borderTop: '4px solid #2563eb',
-              textAlign: 'center',
-              color: '#ffffff',
-            }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              onClick={() => setVideoOpen(false)}
-              aria-label="Close video modal"
-              style={{
-                position: 'absolute',
-                top: '16px',
-                right: '16px',
-                background: 'none',
-                border: 'none',
-                color: '#ffffff',
-                cursor: 'pointer',
-              }}
-            >
-              <X size={24} />
-            </button>
-            <h3
-              style={{
-                fontFamily: 'var(--font-serif)',
-                fontSize: '30px',
-                color: '#2563eb',
-                marginBottom: '12px',
-              }}
-            >
-              MYSTRIO Showcase Reel
-            </h3>
-            <p style={{ color: 'rgba(255,255,255,0.8)', maxWidth: '520px', margin: '0 auto 24px' }}>
-              Upload your promo MP4 video (`public/videos/intro.mp4`) and it will play seamlessly
-              inside this cinema lightbox modal.
-            </p>
-            <Link
-              to="/products"
-              onClick={() => setVideoOpen(false)}
-              className="uon-coral-btn"
-            >
-              <span>Explore Live Platforms</span>
-              <ArrowRight size={15} />
-            </Link>
-          </div>
-        </div>
-      )}
+      {/* Playable MYSTRIO Cinema Showreel Player */}
+      {videoOpen && <MystrioReelPlayer onClose={() => setVideoOpen(false)} />}
     </>
   );
 };
